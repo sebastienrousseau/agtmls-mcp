@@ -5,7 +5,7 @@ type: software
 authors:
   - given-names: Sebastien
     family-names: Rousseau
-    email: sebastian.rousseau@gmail.com
+    email: sebastienrousseau@users.noreply.github.com
 repository-code: "https://github.com/sebastienrousseau/agtmls-mcp"
 abstract: "Model Context Protocol server for the AgtMLS skill registry."
 license: "Apache-2.0 OR MIT"

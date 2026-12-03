@@ -14,7 +14,7 @@ documentation = "https://docs.rs/agtmls-mcp"
 readme = "README.md"
 keywords = ["mcp", "agent", "skills", "registry", "security"]
 categories = ["command-line-utilities", "development-tools"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 
 [lib]
 name = "agtmls_mcp"
