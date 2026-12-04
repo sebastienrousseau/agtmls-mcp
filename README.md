@@ -58,6 +58,11 @@ claude mcp add agtmls -- agtmls-mcp --registry ~/dev/agtmls
 report clean because it has *no rules*, which is indistinguishable from a clean
 skill — so the tool refuses rather than answering.
 
+The registry is needed for answers, not to start. With neither `--registry` nor
+`AGTMLS_HOME` set, the server still starts and answers `initialize` and
+`tools/list`; a tool that reads the registry (`agtmls_search`, `agtmls_show`,
+`agtmls_digest`) then returns an error naming the missing setting.
+
 ## Tools
 
 | Tool | Answers |
