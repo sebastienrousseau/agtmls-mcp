@@ -9,7 +9,6 @@ rust-version = "1.89.0"
 license = "Apache-2.0 OR MIT"
 description = "Model Context Protocol server for the AgtMLS agent skills registry: search, read, audit and verify skills over JSON-RPC"
 repository = "https://github.com/sebastienrousseau/agtmls-mcp"
-homepage = "https://github.com/sebastienrousseau/agtmls-mcp"
 documentation = "https://docs.rs/agtmls-mcp"
 readme = "README.md"
 keywords = ["mcp", "agent", "skills", "registry", "security"]
