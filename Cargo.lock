@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "agtmls-core"
-version = "0.0.35"
+version = "0.0.36"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a22e60721ec38c5dec6ab80fd102b578863e20d4bbb62c4f66c537e11d041a36"
+checksum = "d56c1d72e39d0ae3caf258b3ece7cb257878824c47c455a54c8d72a1498c7512"
 dependencies = [
  "regex",
  "serde",
@@ -18,7 +18,7 @@ dependencies = [
 
 [[package]]
 name = "agtmls-mcp"
-version = "0.0.35"
+version = "0.0.36"
 dependencies = [
  "agtmls-core",
  "serde",

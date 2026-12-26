@@ -6,7 +6,7 @@
   "title": "agtmls-mcp: search, read, audit and verify AgtMLS agent skills over MCP",
   "display_name": "AgtMLS MCP",
   "description": "Model Context Protocol server for the AgtMLS agent skills registry, for agents and teams that install third-party skills. Five read-only tools over stdio JSON-RPC search, read, audit, digest and verify skills, and statically analyse skill content for prompt injection, invisible-character smuggling, capability escalation and unsafe execution. Offline and deterministic: no network calls, the registry is never written.",
-  "version": "0.0.35",
+  "version": "0.0.36",
   "repository": "https://github.com/sebastienrousseau/agtmls-mcp",
   "homepage": "https://github.com/sebastienrousseau/agtmls-mcp",
   "license": "Apache-2.0 OR MIT",
