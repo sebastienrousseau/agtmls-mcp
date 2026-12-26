@@ -1,47 +1,56 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 # AGENTS.md
 
-Invariants for AI-assisted contributions to `agtmls-mcp`. Read this before changing anything.
+`agtmls-mcp` is the read-only Rust Model Context Protocol (MCP) server over stdio serving SEP-2640 `skill://` resources and AgtMLS search, inspect, audit, digest, and verify tools. Read this file in full before changing anything.
 
-Everything here applies equally to humans and automated agents. It is addressed to agents because agents can make breaking changes across multiple files before anyone notices.
+## Master Standards and Authoritative Sources of Truth
 
-## 1. Core Invariants
+All contributions to `agtmls-mcp` MUST comply with the maintainer's portfolio
+standards published in
+[`sebastienrousseau/standards`](https://github.com/sebastienrousseau/standards):
 
-1. **Strict SemVer sequencing policy**: Public releases stay on the `0.0.x` line and increment strictly by `0.0.1`. Never manually edit version numbers outside the active release branch `feat/v<next-version>`. `v0.1.0` is forbidden until `v0.0.999` exists.
-2. **Single Active Release PR Invariant**: Across all repositories, there MUST be at most ONE active pull request targeting `main`, which MUST be the release iteration branch `feat/v<next-version>`.
-3. **Dual licensing**: The repository is dual-licensed under Apache-2.0 OR MIT. All files must declare an SPDX license header.
-4. **Single source of truth**: The version in `Cargo.toml` is the single source of truth. It must agree with `glama.json`, `server.json`, `CITATION.cff`, and `CHANGELOG.md`.
-5. **Zero unsafe code**: The entire crate enforces `#![forbid(unsafe_code)]`. No unsafe blocks are permitted under any circumstances.
-6. **Deterministic skill registry access**: Skills search, display, digest computation, static audit, and lockfile verification must remain offline, deterministic, and read-only.
+- [`AGENTS.md`](https://github.com/sebastienrousseau/standards/blob/main/AGENTS.md): Code Repositories Standard
+- [`README-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/README-TEMPLATE.md): Canonical README Standard
+- [`REPO-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/REPO-STANDARD.md): Repository Gold Standard
+- [`PR-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/PR-TEMPLATE.md): Pull Request Specification
+- [`IMPLEMENTATION-PLAN-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/IMPLEMENTATION-PLAN-TEMPLATE.md): Implementation Plan Standard
 
-## 2. Before You Claim To Be Done (Verification Gates)
+## Core Invariants
 
-Before concluding any task or preparing a commit, run:
+1. **Strict SemVer lockstep sequencing**: Public releases stay on the `0.0.x`
+   line, advance by exactly `0.0.1`, and ship in lockstep across all eight
+   AgtMLS family repositories (`Decision D18`). `v0.1.0` is forbidden until
+   `v0.0.999` exists.
+2. **Dependency discipline**: Add no third-party dependency of any kind
+   (runtime, build, test, CI action, tool) without explicit human approval
+   (`AGENTS.md` section 11).
+3. **Preserve dual licensing**: The repository is dual-licensed under
+   `Apache-2.0 OR MIT`. Every file declares an SPDX license header or is
+   covered by `REUSE.toml`.
+4. **Four engineering principles**: Data first, simplicity first, surgical
+   changes, show me the code (`AGENTS.md` section 12).
+5. **Signed commits and tags**: All maintainer commits and release tags are
+   signed with keys listed in `KEYS.asc`.
+
+6. **Single source of version truth**: `Cargo.toml` must agree with `glama.json`, `server.json`, `CITATION.cff`, and `CHANGELOG.md`.
+7. **Read-only, zero-network, zero-unsafe**: `#![forbid(unsafe_code)]`; never writes to the registry.
+8. **Missing registry behavior**: Server starts without `AGTMLS_HOME` and reports missing registry per tool call.
+
+## Before You Claim To Be Done
+
+Run the repository verification gate locally and report exact observed output:
 
 ```console
-make check
+cargo fmt --all --check && cargo clippy --all-targets --all-features -- -D warnings && AGTMLS_HOME=../agtmls cargo test --all-features
 ```
 
-Or run the individual gates:
+Before starting any task, check open Dependabot PRs, security alerts, open
+issues, and CI status on `main` (`AGENTS.md` section 0), and fix hygiene
+issues first.
 
-```console
-cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test --all-features
-```
+## Handover Commands
 
-All unit tests and protocol tests must pass with 0 failures.
-
-## 3. Hygiene First
-
-Before any feature, fix, or release work, check repository health:
-1. Verify CI is green on `main`.
-2. Ensure linter and formatter pass without warnings or new suppressions.
-3. Preserve all documentation figures, architecture records, and test counts.
-
-## 4. Things That Look Like Bugs and Are Not
-
-- **Missing registry behavior**: If `AGTMLS_HOME` is not set and `--registry` is not passed, the server launches and reports missing registry per-request rather than crashing on startup. This allows MCP clients to connect before configuring the registry path.
-- **Rule set requirement**: `agtmls_audit` requires `AGTMLS_SPEC` pointing to rules; without rules it intentionally refuses to run so as not to report false clean audits.
+Handover commands left to the human go into `/tmp/agtmls-mcp/<script-name>.sh` and
+are invoked with `zsh /tmp/agtmls-mcp/<script-name>.sh`.
