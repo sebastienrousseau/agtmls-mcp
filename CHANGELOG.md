@@ -3,6 +3,23 @@
 
 # Changelog
 
+## [0.0.36] - 2026-12-26
+
+**In lockstep with the AgtMLS family.** Advances `agtmls-mcp` to `0.0.36`.
+
+### Added
+
+- SEP-2640 `skill://{name}` canonical resource URIs in `resources/list` and
+  `resources/read`, retaining `agtmls://skill/{name}` as a backward-compatible
+  alias (Plan P2.12).
+
+### Changed
+
+- Pinned `agtmls-core` to `=0.0.36` (Unicode 16.0.0 emoji bases, binary
+  skipping, and `AGT-DRIFT-001` through `AGT-DRIFT-006`).
+- Added OpenSSF Scorecard workflow (`egress-policy: block`) and family plan
+  link in `README.md` (P0.2, P0.8).
+
 ## [0.0.35] - 2026-11-17
 
 **In lockstep with the AgtMLS family.** Every member of the family now
