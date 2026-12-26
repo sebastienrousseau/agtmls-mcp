@@ -136,21 +136,59 @@ fn resource_uris_cannot_escape_the_skill_directory() {
         );
     };
     let name = &registry.skills.first().expect("at least one skill").name;
-    for escape in [
-        "../../../../etc/passwd",
-        "..%2F..%2Fetc%2Fpasswd",
-        "/etc/passwd",
-    ] {
-        let uri = format!("agtmls://skill/{name}/{escape}");
-        let reply = call(
-            &json!({"jsonrpc":"2.0","id":5,"method":"resources/read","params":{"uri":uri}}),
-            Some(&registry),
-        );
-        assert!(
-            !reply["error"].is_null(),
-            "traversal {escape:?} was not refused"
-        );
+    for scheme in ["skill://", "agtmls://skill/"] {
+        for escape in [
+            "../../../../etc/passwd",
+            "..%2F..%2Fetc%2Fpasswd",
+            "/etc/passwd",
+        ] {
+            let uri = format!("{scheme}{name}/{escape}");
+            let reply = call(
+                &json!({"jsonrpc":"2.0","id":5,"method":"resources/read","params":{"uri":uri}}),
+                Some(&registry),
+            );
+            assert!(
+                !reply["error"].is_null(),
+                "traversal {escape:?} via {scheme} was not refused"
+            );
+        }
     }
+}
+
+#[test]
+fn resources_list_uses_sep_2640_skill_scheme_and_legacy_alias_still_reads() {
+    let Some(registry) = registry() else {
+        panic!("no agtmls registry found. Set AGTMLS_HOME.");
+    };
+    let listed = call(
+        &json!({"jsonrpc":"2.0","id":50,"method":"resources/list"}),
+        Some(&registry),
+    );
+    let resources = listed["result"]["resources"]
+        .as_array()
+        .expect("resources array");
+    let first_skill_uri = resources
+        .iter()
+        .find_map(|r| r["uri"].as_str().filter(|u| u.starts_with("skill://")))
+        .expect("at least one skill:// resource");
+    let skill_name = first_skill_uri
+        .strip_prefix("skill://")
+        .expect("skill prefix");
+
+    let canonical = call(
+        &json!({"jsonrpc":"2.0","id":51,"method":"resources/read","params":{"uri":first_skill_uri}}),
+        Some(&registry),
+    );
+    let legacy = call(
+        &json!({"jsonrpc":"2.0","id":52,"method":"resources/read","params":{"uri":format!("agtmls://skill/{skill_name}")}}),
+        Some(&registry),
+    );
+    assert!(canonical["error"].is_null(), "canonical skill:// failed");
+    assert!(legacy["error"].is_null(), "legacy agtmls://skill/ failed");
+    assert_eq!(
+        canonical["result"]["contents"][0]["text"],
+        legacy["result"]["contents"][0]["text"]
+    );
 }
 
 #[test]

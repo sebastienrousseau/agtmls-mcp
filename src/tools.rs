@@ -117,7 +117,7 @@ pub fn get_prompt(name: &str, args: &Value, registry: Option<&Registry>) -> Resu
     }))
 }
 
-/// Resource descriptors, for `resources/list`.
+/// Resource descriptors, for `resources/list` (SEP-2640 `skill://` scheme).
 #[must_use]
 pub fn resources(registry: &Registry) -> Vec<Value> {
     let mut items = vec![json!({
@@ -128,7 +128,7 @@ pub fn resources(registry: &Registry) -> Vec<Value> {
     })];
     items.extend(registry.skills.iter().map(|skill| {
         json!({
-            "uri": format!("agtmls://skill/{}", skill.name),
+            "uri": format!("skill://{}", skill.name),
             "name": skill.name,
             "description": skill.description,
             "mimeType": "text/markdown",
@@ -139,6 +139,9 @@ pub fn resources(registry: &Registry) -> Vec<Value> {
 
 /// Resolve a resource URI to its content and MIME type.
 ///
+/// Accepts canonical SEP-2640 `skill://<name>[/<file>]` URIs and the legacy
+/// `agtmls://skill/<name>[/<file>]` compatibility alias.
+///
 /// # Errors
 /// Returns a message if the URI is unknown or the file cannot be read.
 pub fn read_resource(registry: &Registry, uri: &str) -> Result<(String, String), String> {
@@ -147,7 +150,10 @@ pub fn read_resource(registry: &Registry, uri: &str) -> Result<(String, String),
             .map_err(|e| format!("cannot read index.json: {e}"))?;
         return Ok((text, "application/json".to_owned()));
     }
-    let Some(rest) = uri.strip_prefix("agtmls://skill/") else {
+    let Some(rest) = uri
+        .strip_prefix("skill://")
+        .or_else(|| uri.strip_prefix("agtmls://skill/"))
+    else {
         return Err(format!("unknown resource uri: {uri}"));
     };
     let (name, relative) = rest.split_once('/').unwrap_or((rest, "SKILL.md"));

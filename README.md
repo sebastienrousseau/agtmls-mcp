@@ -78,8 +78,8 @@ The registry is needed for answers, not to start. With neither `--registry` nor
 | URI | Content |
 | :--- | :--- |
 | `agtmls://index` | The registry index |
-| `agtmls://skill/{name}` | That skill's `SKILL.md` |
-| `agtmls://skill/{name}/{file}` | Another file belonging to the skill |
+| `skill://{name}` | That skill's `SKILL.md` (SEP-2640; `agtmls://skill/{name}` also accepted) |
+| `skill://{name}/{file}` | Another file belonging to the skill (`agtmls://skill/{name}/{file}` also accepted) |
 
 Resource URIs arrive from the client, so they are untrusted input. Paths
 containing `..`, absolute paths and symlinks are refused rather than resolved —
