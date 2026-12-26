@@ -121,6 +121,11 @@ lockstep is deliberate: this server reports findings by rule id, so a core with
 a different rule set would make its answers differ from the CLI's for the same
 input.
 
+## Implementation plan
+
+Family roadmap, scored audits and cross-repository milestones live in
+[`agtmls/docs/IMPLEMENTATION-PLAN.md`](https://github.com/sebastienrousseau/agtmls/blob/main/docs/IMPLEMENTATION-PLAN.md).
+
 ## License
 
 Dual-licensed under either the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option.
