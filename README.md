@@ -66,6 +66,9 @@ cargo install agtmls-mcp
 claude mcp add agtmls -- agtmls-mcp --registry ~/dev/agtmls
 ```
 
+Cargo cannot install the manual page. In a clone, `make install` puts the
+server and `man agtmls-mcp` under `/usr/local`, or under `PREFIX`.
+
 Or configure any MCP client directly:
 
 ```jsonc

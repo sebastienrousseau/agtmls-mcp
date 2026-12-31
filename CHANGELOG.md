@@ -3,6 +3,20 @@
 
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- The server has a manual page, `man agtmls-mcp`, in `man/`. It is written by
+  hand, because the server reads its own arguments, and a test compares it
+  with `--help` both ways. `make install` and `make uninstall` are new and
+  take `PREFIX` and `DESTDIR`; CI fails when the page is missing or `man`
+  warns.
+
+### Changed
+
+- step-security/harden-runner 2.24.0 -> 2.24.1.
+
 ## [0.0.36] - 2026-12-26
 
 **In lockstep with the AgtMLS family.** Advances `agtmls-mcp` to `0.0.36`.

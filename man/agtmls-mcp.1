@@ -1,0 +1,79 @@
+.\" SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+.\" SPDX-License-Identifier: MIT OR Apache-2.0
+.\" Written by hand: agtmls-mcp reads its own arguments. tests/man.rs
+.\" compares this page with the output of agtmls-mcp --help.
+.TH AGTMLS\-MCP 1 2026-12-31 "agtmls-mcp 0.0.36" "User Commands"
+.SH NAME
+agtmls-mcp \- let AI agents search and check agent skills
+.SH SYNOPSIS
+.B agtmls\-mcp
+.RB [ \-\-registry
+.IR path ]
+.br
+.B agtmls\-mcp
+.RB [ \-\-version | \-\-help ]
+.SH DESCRIPTION
+A skill is a directory with instructions for an AI agent.
+.B agtmls\-mcp
+is a server for the Model Context Protocol (MCP).
+An AI agent uses it to search a registry of skills, read a skill, look for
+dangerous content in it, print its digest, and check the installed skills
+against their lockfile.
+.PP
+You do not usually start it yourself: the program with the agent starts
+it.
+It reads one message from each line of the standard input and answers on
+the standard output.
+In a terminal it seems to hang, because it waits for a message.
+.PP
+It never changes the registry, and it does not use the network.
+An argument that is not known is ignored.
+.SH OPTIONS
+.TP
+\fB\-\-registry\fR <path>
+The directory with a clone of the registry,
+<https://github.com/sebastienrousseau/agtmls>.
+.TP
+\fB\-\-version\fR, \fB\-V\fR
+Print the version and stop.
+.TP
+\fB\-\-help\fR, \fB\-h\fR
+Print a short help text and stop.
+.SH ENVIRONMENT
+.TP
+AGTMLS_HOME
+The directory of the registry, if you do not give
+.BR \-\-registry .
+Without either the server runs, but a tool that needs the registry
+answers with an error.
+.TP
+AGTMLS_SPEC
+The directory of a clone of
+<https://github.com/sebastienrousseau/agtmls\-spec>, which has the rules.
+Without it the server refuses to look for dangerous content.
+.SH EXIT STATUS
+.TP
+.B 0
+The agent asked the server to shut down, the standard input ended, or the
+version or the help text was printed.
+.PP
+The server has no other status of its own.
+A registry that cannot be read is reported on the standard error, and the
+server goes on.
+.SH EXAMPLES
+Add the server to Claude Code:
+.PP
+.EX
+$ claude mcp add agtmls \-\- agtmls\-mcp \-\-registry ~/dev/agtmls
+.EE
+.PP
+See that the server answers:
+.PP
+.EX
+$ echo \(aq{"jsonrpc":"2.0","id":1,"method":"initialize"}\(aq | agtmls\-mcp
+.EE
+.SH REPORTING BUGS
+Report a bug at <https://github.com/sebastienrousseau/agtmls\-mcp/issues>.
+.SH SEE ALSO
+.BR agtmls\-lsp (1),
+.BR agtmls\-rs (1)
